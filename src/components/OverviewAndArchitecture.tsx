@@ -53,7 +53,7 @@ const DISCIPLINES = [
     ],
     metricLabel: 'Коэффициент запаса прочности',
     metricValue: 'K = 2.85 (СНиП / Eurocode 8)',
-    image: '/assets/aistudio/IMG_8864_73fd6ce1.png',
+    image: './assets/aistudio/IMG_8864_73fd6ce1.png',
   },
   {
     section: 'Раздел АР · Фасадные системы',
@@ -80,7 +80,7 @@ const DISCIPLINES = [
     ],
     metricLabel: 'Сопротивление теплопередаче',
     metricValue: 'R₀ = 1.68 м²·°C/Вт',
-    image: '/assets/aistudio/IMG_8866_dc447b56.jpeg',
+    image: './assets/aistudio/IMG_8866_dc447b56.jpeg',
   },
   {
     section: 'Раздел ИОС · Автономность',
@@ -107,7 +107,7 @@ const DISCIPLINES = [
     ],
     metricLabel: 'Резерв энергохранилища',
     metricValue: '240 кВт·ч LiFePO4 + ДГУ',
-    image: '/assets/aistudio/IMG_8870_23553fcc.jpeg',
+    image: './assets/aistudio/IMG_8870_23553fcc.jpeg',
   },
 ];
 
@@ -223,7 +223,7 @@ export function OverviewAndArchitecture({
 
             <div className="relative aspect-[21/9] min-h-[280px] w-full overflow-hidden bg-[#0b111c]">
               <img
-                src="/assets/aistudio/IMG_8864_73fd6ce1.png"
+                src="./assets/aistudio/IMG_8864_73fd6ce1.png"
                 alt="Архитектурная схема SKY RIFT в скальном массиве каньона"
                 className="h-full w-full object-cover object-[56%_50%]"
               />

@@ -53,7 +53,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Усиленная ветроустойчивая кровля с интегрированным снеготаянием, греющие джамбо-стекла ThermoGlass и выход к лифтовой шахте вертолетного плато.',
-    imageSrc: '/assets/aistudio/IMG_8864_73fd6ce1.png',
+    imageSrc: './assets/aistudio/IMG_8864_73fd6ce1.png',
     linkedOptionId: 'helipad',
   },
   {
@@ -76,7 +76,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Индивидуальный контур адиабатического увлажнения, бесшумная приточная вентиляция (< 18 дБ) и антибликовое электрохромное остекление.',
-    imageSrc: '/assets/aistudio/IMG_8870_23553fcc.jpeg',
+    imageSrc: './assets/aistudio/IMG_8870_23553fcc.jpeg',
     linkedOptionId: 'snowmelt',
   },
   {
@@ -99,7 +99,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Плавающие акустические полы с виброразвязкой, скрытая интеграция сабвуферов в кедровые панели и независимое зональное отопление.',
-    imageSrc: '/assets/aistudio/IMG_8998_7f49c337.jpeg',
+    imageSrc: './assets/aistudio/IMG_8998_7f49c337.jpeg',
   },
   {
     id: 3,
@@ -121,7 +121,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Инфракрасные тепловые завесы в зоне скального грота, система подогрева каменных ступеней и панорамные раздвижные порталы Sky-Frame.',
-    imageSrc: '/assets/aistudio/IMG_8866_dc447b56.jpeg',
+    imageSrc: './assets/aistudio/IMG_8866_dc447b56.jpeg',
     linkedOptionId: 'grotto',
   },
   {
@@ -144,7 +144,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Автоматический теплосберегающий купол бассейна, рекуперация тепла от испарения воды и гидравлическое снеготаяние всей открытой палубы.',
-    imageSrc: '/assets/aistudio/IMG_8864_73fd6ce1.png',
+    imageSrc: './assets/aistudio/IMG_8864_73fd6ce1.png',
     linkedOptionId: 'spa',
   },
   {
@@ -167,7 +167,7 @@ export const TIERS: TierSpec[] = [
     ],
     engineeringFeature:
       'Узел контроля преднапряженных анкеров DYWIDAG, оптоволоконная телеметрия деформаций 24/7 и приточно-вытяжная установка с фильтрацией F9/HEPA.',
-    imageSrc: '/assets/aistudio/IMG_8864_73fd6ce1.png',
+    imageSrc: './assets/aistudio/IMG_8864_73fd6ce1.png',
   },
 ];
 
