@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0f18;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0f18;
+    color: #f8fafc;
+    font-family: 'Manrope', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-marcellus {
+  font-family: 'Marcellus', Georgia, serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-manrope {
+  font-family: 'Manrope', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Nav link underline: grows from left in 0.5s on hover, leaves to right on mouseout */
+.aeris-nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.aeris-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aeris-nav-link:hover::after,
+.aeris-nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Scroll hint mouse dot animation (1.6s loop) */
+@keyframes aeris-scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(10px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(13px);
+    opacity: 0;
+  }
+}
+
+.aeris-scroll-dot {
+  animation: aeris-scroll-dot 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aeris-scroll-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Staggered HUD reveal after loader */
+.hud-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Refined custom architectural range slider */
+input[type='range'].skyrift-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type='range'].skyrift-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0d1420;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+input[type='range'].skyrift-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].skyrift-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #0d1420;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+/* Responsive hero HUD rules */
+@media (max-width: 979px) {
+  .aeris-scroll-hint {
+    display: none !important;
+  }
+}
+
+@media (max-width: 759px) {
+  .aeris-height-ruler,
+  .aeris-card-arrow {
+    display: none !important;
+  }
+
+  .aeris-headline-block {
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 138px !important;
+  }
+
+  .aeris-headline-title {
+    font-size: 10.5vw !important;
+  }
+
+  .aeris-cards-dock {
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    gap: 10px !important;
+  }
+
+  .aeris-next-card {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    padding: 9px 12px 9px 9px !important;
+  }
+
+  .aeris-next-thumb {
+    width: 64px !important;
+    height: 52px !important;
+    border-radius: 11px !important;
+  }
+
+  .aeris-height-card {
+    min-width: 112px !important;
+    padding: 10px 14px !important;
+  }
+
+  .aeris-height-num {
+    font-size: 26px !important;
+  }
+}
