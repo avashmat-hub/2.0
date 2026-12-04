@@ -12,6 +12,7 @@ import { SystemsAndRoadmap } from './components/SystemsAndRoadmap';
 import {
   getInterpolatedHeight,
   getNextPictureIndex,
+  PICTURES,
   RULER_MAX_METERS,
 } from './data/pictures';
 import { ExtraOptionId } from './data/projectData';
@@ -37,6 +38,7 @@ export default function App() {
 
   const [loadProgress, setLoadProgress] = useState(0);
   const [ready, setReady] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [nextPictureIndex, setNextPictureIndex] = useState(INITIAL_NEXT_INDEX);
@@ -87,6 +89,12 @@ export default function App() {
     const hero = heroRef.current;
     if (!canvas) return;
 
+    // Guarantee the page reveals even on slow CDNs or restricted GPUs
+    const safetyTimer = window.setTimeout(() => {
+      setReady(true);
+      setRevealed(true);
+    }, 2400);
+
     let engine: InfiniteDiveEngine;
     try {
       engine = new InfiniteDiveEngine(canvas, {
@@ -94,6 +102,8 @@ export default function App() {
           setLoadProgress(progress01);
         },
         onReady: () => {
+          window.clearTimeout(safetyTimer);
+          setCanvasReady(true);
           setReady(true);
           requestAnimationFrame(() => {
             setRevealed(true);
@@ -125,16 +135,19 @@ export default function App() {
         },
       });
     } catch (err) {
+      window.clearTimeout(safetyTimer);
       setWebglError(
         err instanceof Error
           ? err.message
           : 'WebGL 2 недоступен в этом браузере.'
       );
+      setReady(true);
+      setRevealed(true);
       return;
     }
 
     engineRef.current = engine;
-    engine.start();
+    void engine.start();
 
     const handleResize = () => engine.resize();
     window.addEventListener('resize', handleResize);
@@ -171,6 +184,7 @@ export default function App() {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      window.clearTimeout(safetyTimer);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('keydown', handleKeyDown);
       observer?.disconnect();
@@ -363,16 +377,25 @@ export default function App() {
         ref={heroRef}
         className="relative h-screen min-h-[680px] w-full overflow-hidden bg-[#0d1420]"
       >
-        <canvas
-          ref={canvasRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={endDrag}
-          onPointerCancel={endDrag}
-          className={`absolute inset-0 z-0 block h-full w-full touch-pan-y ${
-            isDragging ? 'cursor-grabbing' : 'cursor-grab'
-          }`}
+        {/* Immediate photographic backdrop so hero is visible even before WebGL or without WebGL 2 */}
+        <img
+          src={PICTURES[0].src}
+          alt="SKY RIFT — Консольная скальная резиденция над заснеженным каньоном"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover"
         />
+
+        {!webglError && (
+          <canvas
+            ref={canvasRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={endDrag}
+            onPointerCancel={endDrag}
+            className={`absolute inset-0 z-[1] block h-full w-full touch-pan-y transition-opacity duration-700 ${
+              canvasReady ? 'opacity-100' : 'opacity-0'
+            } ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+          />
+        )}
 
         {/* Soft legibility scrims */}
         <div
@@ -444,19 +467,6 @@ export default function App() {
           revealed={revealed}
         />
 
-        {webglError && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-[#0d1420] p-6 text-center text-white">
-            <div
-              className="font-marcellus text-[36px] text-white"
-              style={{ letterSpacing: '0.2em' }}
-            >
-              SKY RIFT
-            </div>
-            <p className="mt-4 max-w-md text-[14px] text-white/70">
-              {webglError}
-            </p>
-          </div>
-        )}
       </section>
 
       {/* Main Engineering Dossier Sections */}

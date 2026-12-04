@@ -176,11 +176,14 @@ export class InfiniteDiveEngine {
   }
 
   public async start(): Promise<void> {
-    await this.textures.preloadAll((progress01) => {
+    await this.textures.preloadInitial((progress01) => {
       this.callbacks.onLoadProgress(progress01);
     });
 
     if (this.disposed) return;
+
+    // Stream remaining 3 interior spaces in the background
+    this.textures.preloadRemaining();
 
     this.ready = true;
     this.startMs = performance.now();
@@ -354,7 +357,12 @@ export class InfiniteDiveEngine {
         this.velocity = 0;
       }
 
-      this.t += this.velocity * dt;
+      const nextK = wrapIndex(Math.floor(this.t) + 1);
+      const nextReady = this.textures.isLoaded(nextK);
+      const frac = this.t - Math.floor(this.t);
+      if (nextReady || this.velocity < 0 || frac < 0.34) {
+        this.t += this.velocity * dt;
+      }
     }
 
     // Smooth speed envelope for silky optical motion-blur response
