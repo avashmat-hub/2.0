@@ -23,16 +23,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
-        run: npm install --legacy-peer-deps --no-audit --no-fund
-
-      - name: Build static bundle
-        run: npm run build
+      - name: Install and build (with docs/ fallback)
+        id: build_site
+        shell: bash
+        run: |
+          if npm install --legacy-peer-deps --no-audit --no-fund && npm run build; then
+            echo "publish_dir=./dist" >> "$GITHUB_OUTPUT"
+            echo "Built fresh production bundle into ./dist"
+          elif [ -f "./docs/index.html" ]; then
+            echo "::warning::Package install or build failed; falling back to prebuilt ./docs"
+            echo "publish_dir=./docs" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Build failed and ./docs/index.html was not found"
+            exit 1
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -40,7 +49,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ${{ steps.build_site.outputs.publish_dir }}
 
   deploy:
     environment:
